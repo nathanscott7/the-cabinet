@@ -18,8 +18,10 @@ import type {
   NoteColor,
   NoteTag,
 } from '@/types/cabinet';
+import { BookEditorModal } from './BookEditorModal';
 import { CommonplaceNotebook } from './CommonplaceNotebook';
 import { DashboardStrip } from './DashboardStrip';
+import { DiscoverBooksModal } from './DiscoverBooksModal';
 import { ExcerptModal } from './ExcerptModal';
 import { Header } from './Header';
 import { ReadingShelf } from './ReadingShelf';
@@ -39,6 +41,7 @@ function parseState(raw: string | null): CabinetState {
       ...parsed,
       statuses: parsed.statuses ?? DEFAULT_STATE.statuses,
       notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_STATE.notes,
+      books: Array.isArray(parsed.books) ? parsed.books : DEFAULT_STATE.books,
     };
   } catch {
     return DEFAULT_STATE;
@@ -102,6 +105,9 @@ export function CabinetApp() {
     'all'
   );
   const [currentBook, setCurrentBook] = useState<Book | null>(null);
+  const [bookEditorOpen, setBookEditorOpen] = useState(false);
+  const [bookToEdit, setBookToEdit] = useState<Book | null>(null);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
   const [drawnQuoteId, setDrawnQuoteId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
@@ -158,6 +164,41 @@ export function CabinetApp() {
     showToast(`Marked "${book.title}" as Tasted`);
   };
 
+  const handleSaveBook = (bookData: Omit<Book, 'id'>, existingId?: string) => {
+    if (existingId) {
+      updateState((prev) => ({
+        ...prev,
+        books: prev.books.map((b) =>
+          b.id === existingId ? { ...bookData, id: existingId } : b
+        ),
+      }));
+      showToast(`Updated "${bookData.title}"`);
+    } else {
+      const newBook: Book = {
+        ...bookData,
+        id: `book-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      };
+      updateState((prev) => ({
+        ...prev,
+        books: [newBook, ...prev.books],
+      }));
+      showToast(`Added "${bookData.title}" to your shelf`);
+    }
+  };
+
+  const handleDeleteBook = (bookId: string) => {
+    updateState((prev) => {
+      const nextStatuses = { ...prev.statuses };
+      delete nextStatuses[bookId];
+      return {
+        ...prev,
+        books: prev.books.filter((b) => b.id !== bookId),
+        statuses: nextStatuses,
+      };
+    });
+    showToast('Removed book from shelf');
+  };
+
   const handleAddNote = (
     note: { text: string; source: string; tag: NoteTag; color: NoteColor },
     toast = 'Clipped to Commonplace Notebook'
@@ -210,12 +251,19 @@ export function CabinetApp() {
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
-        const parsed = JSON.parse(String(e.target?.result ?? '{}')) as Partial<CabinetState>;
+        const parsed = JSON.parse(
+          String(e.target?.result ?? '{}')
+        ) as Partial<CabinetState>;
         const merged: CabinetState = {
           ...DEFAULT_STATE,
           ...parsed,
           statuses: parsed.statuses ?? DEFAULT_STATE.statuses,
-          notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_STATE.notes,
+          notes: Array.isArray(parsed.notes)
+            ? parsed.notes
+            : DEFAULT_STATE.notes,
+          books: Array.isArray(parsed.books)
+            ? parsed.books
+            : DEFAULT_STATE.books,
         };
         writeCabinetState(merged);
         setDrawnQuoteId(merged.notes[0]?.id ?? null);
@@ -277,7 +325,7 @@ export function CabinetApp() {
             className={`tab ${activeTab === 'shelf' ? 'active' : ''}`}
             onClick={() => setActiveTab('shelf')}
           >
-            Reading Shelf
+            Reading Shelf ({state.books.length})
           </button>
           <button
             type="button"
@@ -292,11 +340,21 @@ export function CabinetApp() {
 
         {activeTab === 'shelf' ? (
           <ReadingShelf
+            books={state.books}
             activeLane={activeLane}
             onSelectLane={setActiveLane}
             statuses={state.statuses}
             onChangeStatus={handleSetStatus}
             onOpenExcerpt={setCurrentBook}
+            onAddBookClick={() => {
+              setBookToEdit(null);
+              setBookEditorOpen(true);
+            }}
+            onEditBookClick={(book) => {
+              setBookToEdit(book);
+              setBookEditorOpen(true);
+            }}
+            onDiscoverClick={() => setDiscoverOpen(true)}
           />
         ) : (
           <CommonplaceNotebook
@@ -317,6 +375,26 @@ export function CabinetApp() {
           handleAddNote(note, 'Highlighted & clipped to Notebook!')
         }
         onShowToast={showToast}
+      />
+
+      <BookEditorModal
+        key={bookToEdit?.id ?? (bookEditorOpen ? 'new-book' : 'closed')}
+        isOpen={bookEditorOpen}
+        bookToEdit={bookToEdit}
+        onClose={() => {
+          setBookEditorOpen(false);
+          setBookToEdit(null);
+        }}
+        onSave={handleSaveBook}
+        onDelete={handleDeleteBook}
+      />
+
+      <DiscoverBooksModal
+        isOpen={discoverOpen}
+        existingTitles={state.books.map((b) => b.title)}
+        recentNotes={state.notes.slice(0, 5).map((n) => n.text)}
+        onClose={() => setDiscoverOpen(false)}
+        onAddBook={(book) => handleSaveBook(book)}
       />
 
       <div

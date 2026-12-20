@@ -41,4 +41,5 @@ export interface CabinetState {
   weeklyTarget: number;
   statuses: Record<string, BookStatus>;
   notes: Note[];
+  books: Book[];
 }

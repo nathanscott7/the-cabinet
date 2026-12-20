@@ -117,6 +117,7 @@ export const DEFAULT_STATE: CabinetState = {
       color: 'rose',
     },
   ],
+  books: BOOKS,
 };
 
 export function cmlSearchUrl(query: string): string {
