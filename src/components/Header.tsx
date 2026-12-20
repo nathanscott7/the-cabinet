@@ -2,6 +2,7 @@
 
 import type { ChangeEvent } from 'react';
 import type { ThemeMode } from '@/types/cabinet';
+import { InstallAppButton } from './InstallAppButton';
 
 interface HeaderProps {
   theme: ThemeMode;
@@ -29,6 +30,7 @@ export function Header({
           </div>
         </div>
         <div className="header-actions">
+          <InstallAppButton />
           <button
             type="button"
             className="btn btn-ghost-light"

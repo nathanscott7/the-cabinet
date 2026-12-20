@@ -1017,3 +1017,50 @@ mark.hl-sage {
   margin-top: auto;
   justify-content: center;
 }
+
+/* Mobile & Standalone PWA Safe-Area Polish */
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  padding-left: calc(1.5rem + env(safe-area-inset-left, 0px));
+  padding-right: calc(1.5rem + env(safe-area-inset-right, 0px));
+}
+
+main {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.toast {
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+}
+
+.install-steps {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.install-step {
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border-gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .btn,
+  .pill,
+  .status-select {
+    min-height: 38px;
+  }
+
+  .modal {
+    padding: 1.5rem 1.35rem;
+  }
+}
