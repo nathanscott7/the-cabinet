@@ -1,0 +1,312 @@
+'use client';
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+} from 'react';
+import { DEFAULT_STATE } from '@/data/books';
+import type {
+  Book,
+  BookStatus,
+  CabinetState,
+  Lane,
+  Note,
+  NoteColor,
+  NoteTag,
+} from '@/types/cabinet';
+import { CommonplaceNotebook } from './CommonplaceNotebook';
+import { DashboardStrip } from './DashboardStrip';
+import { ExcerptModal } from './ExcerptModal';
+import { Header } from './Header';
+import { ReadingShelf } from './ReadingShelf';
+
+const STORAGE_KEY = 'the_cabinet_state_v1';
+const STORAGE_EVENT = 'the-cabinet-storage-change';
+
+let cachedRaw: string | null = null;
+let cachedState: CabinetState = DEFAULT_STATE;
+
+function parseState(raw: string | null): CabinetState {
+  if (!raw) return DEFAULT_STATE;
+  try {
+    const parsed = JSON.parse(raw) as Partial<CabinetState>;
+    return {
+      ...DEFAULT_STATE,
+      ...parsed,
+      statuses: parsed.statuses ?? DEFAULT_STATE.statuses,
+      notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_STATE.notes,
+    };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+function getClientSnapshot(): CabinetState {
+  if (typeof window === 'undefined') return DEFAULT_STATE;
+  const raw = window.localStorage.getItem(STORAGE_KEY);
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedState = parseState(raw);
+  }
+  return cachedState;
+}
+
+function getServerSnapshot(): CabinetState {
+  return DEFAULT_STATE;
+}
+
+function subscribeStorage(onStoreChange: () => void): () => void {
+  const handleChange = () => onStoreChange();
+  window.addEventListener('storage', handleChange);
+  window.addEventListener(STORAGE_EVENT, handleChange);
+  return () => {
+    window.removeEventListener('storage', handleChange);
+    window.removeEventListener(STORAGE_EVENT, handleChange);
+  };
+}
+
+function writeCabinetState(next: CabinetState) {
+  try {
+    const raw = JSON.stringify(next);
+    window.localStorage.setItem(STORAGE_KEY, raw);
+    cachedRaw = raw;
+    cachedState = next;
+    window.dispatchEvent(new Event(STORAGE_EVENT));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function CabinetApp() {
+  const state = useSyncExternalStore(
+    subscribeStorage,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+
+  const updateState = useCallback(
+    (updater: (prev: CabinetState) => CabinetState) => {
+      const current = getClientSnapshot();
+      writeCabinetState(updater(current));
+    },
+    []
+  );
+
+  const [activeTab, setActiveTab] = useState<'shelf' | 'notebook'>('shelf');
+  const [activeLane, setActiveLane] = useState<'all' | Lane>('all');
+  const [activeNoteFilter, setActiveNoteFilter] = useState<'all' | NoteTag>(
+    'all'
+  );
+  const [currentBook, setCurrentBook] = useState<Book | null>(null);
+  const [drawnQuoteId, setDrawnQuoteId] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastVisible, setToastVisible] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const drawnQuote: Note | null =
+    (drawnQuoteId
+      ? state.notes.find((n) => n.id === drawnQuoteId)
+      : undefined) ??
+    state.notes[0] ??
+    null;
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    setToastVisible(true);
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = setTimeout(() => {
+      setToastVisible(false);
+    }, 2200);
+  }, []);
+
+  // Sync theme class on <body>
+  useEffect(() => {
+    document.body.classList.toggle('candlelight', state.theme === 'candlelight');
+  }, [state.theme]);
+
+  const handleToggleTheme = () => {
+    updateState((prev) => ({
+      ...prev,
+      theme: prev.theme === 'candlelight' ? 'vellum' : 'candlelight',
+    }));
+  };
+
+  const handleUpdateTarget = (val: string) => {
+    const n = Math.max(1, Math.min(20, parseInt(val, 10) || 3));
+    updateState((prev) => ({ ...prev, weeklyTarget: n }));
+  };
+
+  const handleSetStatus = (bookId: string, status: BookStatus) => {
+    updateState((prev) => ({
+      ...prev,
+      statuses: { ...prev.statuses, [bookId]: status },
+    }));
+    showToast('Progress updated');
+  };
+
+  const handleMarkTasted = (book: Book) => {
+    updateState((prev) => ({
+      ...prev,
+      statuses: { ...prev.statuses, [book.id]: 'tasted' },
+    }));
+    showToast(`Marked "${book.title}" as Tasted`);
+  };
+
+  const handleAddNote = (
+    note: { text: string; source: string; tag: NoteTag; color: NoteColor },
+    toast = 'Clipped to Commonplace Notebook'
+  ) => {
+    const newNote: Note = {
+      id: `n-${Date.now()}`,
+      ...note,
+    };
+    updateState((prev) => ({
+      ...prev,
+      notes: [newNote, ...prev.notes],
+    }));
+    showToast(toast);
+  };
+
+  const handleDeleteNote = (id: string) => {
+    updateState((prev) => ({
+      ...prev,
+      notes: prev.notes.filter((n) => n.id !== id),
+    }));
+  };
+
+  const handleDrawRandomQuote = () => {
+    if (!state.notes.length) return;
+    if (state.notes.length === 1) {
+      setDrawnQuoteId(state.notes[0].id);
+      return;
+    }
+    const candidates = state.notes.filter((n) => n.id !== drawnQuote?.id);
+    const pool = candidates.length > 0 ? candidates : state.notes;
+    setDrawnQuoteId(pool[Math.floor(Math.random() * pool.length)].id);
+  };
+
+  const handleExportBackup = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'the-cabinet-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup downloaded');
+  };
+
+  const handleImportBackup = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(String(e.target?.result ?? '{}')) as Partial<CabinetState>;
+        const merged: CabinetState = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          statuses: parsed.statuses ?? DEFAULT_STATE.statuses,
+          notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_STATE.notes,
+        };
+        writeCabinetState(merged);
+        setDrawnQuoteId(merged.notes[0]?.id ?? null);
+        showToast('Backup restored!');
+      } catch {
+        showToast('Could not read backup file');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  };
+
+  const completedCount = Object.values(state.statuses).filter((s) =>
+    ['tasted', 'finished', 'listening', 'reading'].includes(s)
+  ).length;
+
+  return (
+    <>
+      <Header
+        theme={state.theme}
+        onToggleTheme={handleToggleTheme}
+        onExportBackup={handleExportBackup}
+        onImportBackup={handleImportBackup}
+      />
+
+      <main>
+        <DashboardStrip
+          completedCount={completedCount}
+          weeklyTarget={state.weeklyTarget}
+          onUpdateTarget={handleUpdateTarget}
+          drawnQuote={drawnQuote}
+          onDrawRandomQuote={handleDrawRandomQuote}
+        />
+
+        <div className="tabs" role="tablist" aria-label="Cabinet views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'shelf'}
+            className={`tab ${activeTab === 'shelf' ? 'active' : ''}`}
+            onClick={() => setActiveTab('shelf')}
+          >
+            Reading Shelf
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'notebook'}
+            className={`tab ${activeTab === 'notebook' ? 'active' : ''}`}
+            onClick={() => setActiveTab('notebook')}
+          >
+            Commonplace Notebook (<span>{state.notes.length}</span>)
+          </button>
+        </div>
+
+        {activeTab === 'shelf' ? (
+          <ReadingShelf
+            activeLane={activeLane}
+            onSelectLane={setActiveLane}
+            statuses={state.statuses}
+            onChangeStatus={handleSetStatus}
+            onOpenExcerpt={setCurrentBook}
+          />
+        ) : (
+          <CommonplaceNotebook
+            notes={state.notes}
+            activeFilter={activeNoteFilter}
+            onSelectFilter={setActiveNoteFilter}
+            onAddNote={(note) => handleAddNote(note)}
+            onDeleteNote={handleDeleteNote}
+          />
+        )}
+      </main>
+
+      <ExcerptModal
+        book={currentBook}
+        onClose={() => setCurrentBook(null)}
+        onMarkTasted={handleMarkTasted}
+        onHighlightClip={(note) =>
+          handleAddNote(note, 'Highlighted & clipped to Notebook!')
+        }
+        onShowToast={showToast}
+      />
+
+      <div
+        className={`toast ${toastVisible ? 'show' : ''}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toastMessage}
+      </div>
+    </>
+  );
+}
