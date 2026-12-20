@@ -242,8 +242,23 @@ export function CabinetApp() {
       />
 
       <main>
-        <div className="chapter-flourish">
-          A Curious Compendium of Reading, Wonder &amp; Eccentric Voyages
+        <div className="ex-libris-banner">
+          <p className="ex-libris-script">Pleasure Reading</p>
+          <span className="ex-libris-sub">
+            Ex Libris · A Commonplace Cabinet of Books, Walks &amp; Curiosities
+          </span>
+          <div className="botanical-divider" aria-hidden="true">
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+              <path
+                d="M13 14C13 9 10 4 4 3C5 8 8 11 13 11C18 11 21 8 22 3C16 4 13 9 13 14Z"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="13" cy="3.5" r="1.8" fill="currentColor" />
+            </svg>
+          </div>
         </div>
 
         <DashboardStrip

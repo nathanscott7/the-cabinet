@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'The Cabinet — Commonplace Book & Reader',
   description:
-    'A personal commonplace book, reading shelf, and companion excerpt reader with Daylight Vellum and Candlelight Study themes.',
+    'An heirloom commonplace book, reading shelf, and companion excerpt reader inspired by Victorian curiosities and romantic journals.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#1D4E56',
+  themeColor: '#4A1D2B',
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap"
           rel="stylesheet"
         />
       </head>
