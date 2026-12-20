@@ -125,21 +125,21 @@ export function ExcerptModal({
             className="swatch-btn swatch-brass"
             onClick={() => handleHighlight('brass')}
           >
-            Brass
+            Canary Brass
           </button>
           <button
             type="button"
             className="swatch-btn swatch-rose"
             onClick={() => handleHighlight('rose')}
           >
-            Oxblood Rose
+            Lisbon Apricot
           </button>
           <button
             type="button"
             className="swatch-btn swatch-sage"
             onClick={() => handleHighlight('sage')}
           >
-            Sage
+            Verdigris Teal
           </button>
         </div>
 

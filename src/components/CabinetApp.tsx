@@ -242,6 +242,10 @@ export function CabinetApp() {
       />
 
       <main>
+        <div className="chapter-flourish">
+          A Curious Compendium of Reading, Wonder &amp; Eccentric Voyages
+        </div>
+
         <DashboardStrip
           completedCount={completedCount}
           weeklyTarget={state.weeklyTarget}

@@ -34,7 +34,7 @@ export function Header({
             className="btn btn-ghost-light"
             onClick={onToggleTheme}
           >
-            {theme === 'candlelight' ? 'Daylight Vellum' : 'Candlelight Mode'}
+            {theme === 'candlelight' ? 'Lisbon Daylight' : "Godwin's Study"}
           </button>
           <button
             type="button"

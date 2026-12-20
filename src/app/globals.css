@@ -1,43 +1,63 @@
 :root {
-  /* Daylight Vellum Theme (Dark Academia x Poor Things) */
-  --bg: #EFE6D8;
-  --bg-pattern: radial-gradient(rgba(43, 20, 24, 0.04) 1px, transparent 0);
-  --surface: #F7F1E7;
-  --surface-elevated: #FFFBF4;
-  --ink: #1C1817;
-  --ink-muted: #5A4D49;
-  --oxblood: #2B1418;
-  --oxblood-soft: #6E323C;
-  --brass: #C59B5F;
-  --brass-deep: #9A743B;
-  --sage: #5A736E;
-  --sage-soft: rgba(90, 115, 110, 0.16);
-  --border: rgba(43, 20, 24, 0.18);
-  --shadow: 0 10px 30px rgba(28, 24, 23, 0.08);
-  --hl-brass: rgba(197, 155, 95, 0.38);
-  --hl-rose: rgba(110, 50, 60, 0.25);
-  --hl-sage: rgba(90, 115, 110, 0.32);
+  /* Poor Things — Lisbon & Paris Belle Époque Daylight Theme */
+  --bg: #F4E7CE;
+  --bg-pattern:
+    radial-gradient(circle at 12% 14%, rgba(232, 146, 124, 0.22), transparent 36%),
+    radial-gradient(circle at 88% 10%, rgba(116, 136, 184, 0.2), transparent 34%),
+    radial-gradient(circle at 82% 86%, rgba(224, 169, 56, 0.18), transparent 38%),
+    radial-gradient(rgba(29, 78, 86, 0.08) 1px, transparent 0);
+  --surface: #FBF4E4;
+  --surface-elevated: #FFFBF2;
+  --ink: #22171A;
+  --ink-muted: #614E52;
+  --teal: #1D4E56;
+  --teal-deep: #13363C;
+  --teal-soft: rgba(29, 78, 86, 0.12);
+  --plum: #4A192C;
+  --plum-soft: #8F3851;
+  --gold: #DCA334;
+  --gold-deep: #A67318;
+  --apricot: #D96B52;
+  --apricot-soft: rgba(217, 107, 82, 0.16);
+  --periwinkle: #7488B8;
+  --border: rgba(74, 25, 44, 0.2);
+  --border-gold: rgba(220, 163, 52, 0.55);
+  --shadow: 0 14px 36px rgba(34, 23, 26, 0.1);
+  --shadow-hover: 0 20px 44px rgba(29, 78, 86, 0.16);
+  --hl-brass: rgba(220, 163, 52, 0.38);
+  --hl-rose: rgba(217, 107, 82, 0.28);
+  --hl-sage: rgba(46, 116, 123, 0.26);
 }
 
 body.candlelight {
-  /* Candlelight Study Dark Theme */
-  --bg: #171112;
-  --bg-pattern: radial-gradient(rgba(197, 155, 95, 0.06) 1px, transparent 0);
-  --surface: #22191A;
-  --surface-elevated: #2A1F21;
-  --ink: #EFE6D8;
-  --ink-muted: #B8A99D;
-  --oxblood: #461F26;
-  --oxblood-soft: #9E5662;
-  --brass: #D4AD72;
-  --brass-deep: #C59B5F;
-  --sage: #7E9D96;
-  --sage-soft: rgba(126, 157, 150, 0.2);
-  --border: rgba(212, 173, 114, 0.24);
-  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-  --hl-brass: rgba(212, 173, 114, 0.34);
-  --hl-rose: rgba(158, 86, 98, 0.38);
-  --hl-sage: rgba(126, 157, 150, 0.34);
+  /* Poor Things — Godwin's Laboratory Chiaroscuro & Gilded Velvet Theme */
+  --bg: #121014;
+  --bg-pattern:
+    radial-gradient(circle at 18% 18%, rgba(46, 116, 123, 0.18), transparent 38%),
+    radial-gradient(circle at 85% 15%, rgba(143, 56, 81, 0.2), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(220, 163, 52, 0.1), transparent 42%),
+    radial-gradient(rgba(227, 182, 82, 0.08) 1px, transparent 0);
+  --surface: #1B171E;
+  --surface-elevated: #251F29;
+  --ink: #F5EBDC;
+  --ink-muted: #B9AAB2;
+  --teal: #2A6770;
+  --teal-deep: #15353B;
+  --teal-soft: rgba(95, 166, 160, 0.2);
+  --plum: #571D34;
+  --plum-soft: #C9687A;
+  --gold: #E5B95C;
+  --gold-deep: #C9973A;
+  --apricot: #E5876F;
+  --apricot-soft: rgba(229, 135, 111, 0.2);
+  --periwinkle: #94A8D6;
+  --border: rgba(229, 185, 92, 0.26);
+  --border-gold: rgba(229, 185, 92, 0.55);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+  --shadow-hover: 0 24px 54px rgba(0, 0, 0, 0.65);
+  --hl-brass: rgba(229, 185, 92, 0.34);
+  --hl-rose: rgba(201, 104, 122, 0.36);
+  --hl-sage: rgba(95, 166, 160, 0.34);
 }
 
 * {
@@ -49,26 +69,28 @@ body {
   font-family: var(--font-lora), 'Lora', Georgia, serif;
   background-color: var(--bg);
   background-image: var(--bg-pattern);
-  background-size: 22px 22px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
   color: var(--ink);
   line-height: 1.65;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Ornate Victorian Header */
 header {
-  background: var(--oxblood);
-  color: #F4ECE1;
-  padding: 1.4rem 1.5rem 1.2rem;
-  border-bottom: 2px solid var(--brass);
+  background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 52%, var(--plum) 100%);
+  color: #FAF1E2;
+  padding: 1.35rem 1.5rem 1.25rem;
+  border-bottom: 3px double var(--gold);
   position: sticky;
   top: 0;
   z-index: 40;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 28px rgba(19, 15, 22, 0.34);
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -80,61 +102,79 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
+/* Fisheye Porthole Crest */
 .crest {
-  width: 42px;
-  height: 42px;
-  border: 1.5px solid var(--brass);
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--gold);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 1.65rem;
-  color: var(--brass);
-  background: rgba(0, 0, 0, 0.18);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #FAF1E2;
+  background: radial-gradient(circle at 32% 30%, rgba(220, 163, 52, 0.28), rgba(74, 25, 44, 0.85));
+  box-shadow:
+    inset 0 0 0 3px rgba(250, 241, 226, 0.14),
+    0 0 0 3px rgba(220, 163, 52, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.crest::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(220, 163, 52, 0.55);
+  pointer-events: none;
 }
 
 .brand h1 {
   margin: 0;
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.75rem;
-  letter-spacing: 0.04em;
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: 1.95rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .brand p {
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--brass);
+  letter-spacing: 0.18em;
+  color: var(--gold);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
+/* Tactile Victorian Buttons */
 .btn {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 0.5rem 0.9rem;
-  border-radius: 4px;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -142,70 +182,104 @@ header {
 }
 
 .btn:hover {
-  border-color: var(--brass);
+  border-color: var(--gold);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 23, 26, 0.1);
 }
 
 .btn-brass {
-  background: var(--brass);
-  color: #1C1817;
-  border-color: var(--brass-deep);
+  background: linear-gradient(135deg, var(--gold) 0%, #E7B954 100%);
+  color: #22171A;
+  border-color: var(--gold-deep);
   font-weight: 600;
+  box-shadow: 0 3px 10px rgba(166, 115, 24, 0.24);
 }
 
 .btn-brass:hover {
-  background: #d4ae76;
+  background: linear-gradient(135deg, #E8B852 0%, #F1C96D 100%);
+  border-color: var(--plum);
 }
 
 .btn-ghost-light {
-  background: rgba(255, 255, 255, 0.08);
-  color: #F4ECE1;
-  border-color: rgba(197, 155, 95, 0.45);
+  background: rgba(250, 241, 226, 0.1);
+  color: #FAF1E2;
+  border-color: rgba(220, 163, 52, 0.5);
+  backdrop-filter: blur(4px);
 }
 
 .btn-ghost-light:hover {
-  background: rgba(197, 155, 95, 0.22);
+  background: rgba(220, 163, 52, 0.24);
+  border-color: var(--gold);
 }
 
 main {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 1.75rem 1.25rem 4.5rem;
+}
+
+/* Surrealist Chapter Flourish Banner */
+.chapter-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.chapter-flourish::before,
+.chapter-flourish::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 180px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
 }
 
 /* Navigation Tabs */
 .tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.65rem;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.65rem;
   flex-wrap: wrap;
 }
 
 .tab {
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.32rem;
   font-weight: 600;
-  padding: 0.6rem 1.15rem;
+  letter-spacing: 0.03em;
+  padding: 0.65rem 1.25rem;
   border: none;
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2.5px solid transparent;
   transition: all 0.2s;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--ink);
 }
 
 .tab.active {
   color: var(--ink);
-  border-bottom-color: var(--brass);
+  border-bottom-color: var(--apricot);
 }
 
 /* Top Tracker & Cabinet Draw Strip */
 .dashboard-strip {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 1.2rem;
-  margin-bottom: 1.8rem;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.35rem;
+  margin-bottom: 2rem;
 }
 
 @media (max-width: 780px) {
@@ -214,31 +288,44 @@ main {
   }
 }
 
+/* Belle Époque Arched / Filigree Panels */
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   box-shadow: var(--shadow);
-  padding: 1.25rem 1.4rem;
-  border-radius: 6px;
+  padding: 1.45rem 1.6rem;
+  border-radius: 16px 16px 8px 8px;
   position: relative;
+  overflow: hidden;
 }
 
 .panel::before {
   content: "";
   position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(197, 155, 95, 0.25);
-  border-radius: 3px;
+  inset: 6px;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px 12px 5px 5px;
+  pointer-events: none;
+}
+
+.panel::after {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 0.72rem;
+  color: var(--gold);
+  opacity: 0.75;
   pointer-events: none;
 }
 
 .panel-title {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--brass-deep);
-  margin: 0 0 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--apricot);
+  margin: 0 0 0.65rem;
   font-weight: 600;
 }
 
@@ -247,34 +334,37 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .goal-text {
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .progress-track {
-  height: 10px;
-  background: rgba(43, 20, 24, 0.12);
+  height: 12px;
+  background: var(--teal-soft);
   border-radius: 99px;
   overflow: hidden;
   border: 1px solid var(--border);
+  padding: 1px;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--sage), var(--brass));
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--teal), var(--apricot), var(--gold));
   width: 0%;
-  transition: width 0.35s ease;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .goal-controls {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
   align-items: center;
   flex-wrap: wrap;
   font-family: var(--font-inter), 'Inter', sans-serif;
@@ -283,95 +373,128 @@ main {
 }
 
 .goal-controls input {
-  width: 58px;
-  padding: 0.25rem 0.4rem;
+  width: 60px;
+  padding: 0.28rem 0.45rem;
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--ink);
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: inherit;
+  text-align: center;
 }
 
 .cabinet-quote {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: 1.28rem;
+  line-height: 1.45;
   margin: 0.2rem 0 0.65rem;
   color: var(--ink);
 }
 
 .cabinet-source {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
 }
 
 /* Filter Pills */
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .pill {
   font-family: var(--font-inter), 'Inter', sans-serif;
   font-size: 0.76rem;
-  padding: 0.38rem 0.85rem;
-  border-radius: 99px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-muted);
   cursor: pointer;
-  transition: all 0.18s;
+  transition: all 0.2s ease;
+}
+
+.pill:hover {
+  border-color: var(--gold);
+  color: var(--ink);
 }
 
 .pill.active {
-  background: var(--oxblood);
-  color: #F4ECE1;
-  border-color: var(--brass);
+  background: linear-gradient(135deg, var(--teal) 0%, var(--plum) 100%);
+  color: #FAF1E2;
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(29, 78, 86, 0.22);
 }
 
-/* Book Grid */
+/* Book Grid — Curiosity Cabinet Specimen Cards */
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.3rem;
+  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+  gap: 1.45rem;
 }
 
 .book-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1.3rem 1.35rem 1.2rem;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: 22px 22px 8px 8px;
+  padding: 1.45rem 1.45rem 1.3rem;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.72rem;
   position: relative;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.book-card:nth-child(3n + 2) {
+  border-top-color: var(--apricot);
+}
+
+.book-card:nth-child(3n + 3) {
+  border-top-color: var(--gold);
+}
+
+.book-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(220, 163, 52, 0.22);
+  border-radius: 17px 17px 5px 5px;
+  pointer-events: none;
 }
 
 .book-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--brass);
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-hover);
 }
 
 .lane-tag {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: var(--sage);
+  letter-spacing: 0.14em;
+  color: var(--teal);
   font-weight: 600;
+}
+
+body.candlelight .lane-tag {
+  color: #7CC2BC;
 }
 
 .book-title {
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.55rem;
+  font-size: 1.68rem;
   font-weight: 700;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
 }
 
 .book-author {
@@ -382,7 +505,7 @@ main {
 }
 
 .book-note {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   color: var(--ink);
   margin: 0;
 }
@@ -390,39 +513,44 @@ main {
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.38rem;
 }
 
 .chip {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.68rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 3px;
-  background: var(--sage-soft);
+  font-size: 0.67rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--apricot-soft);
   color: var(--ink);
-  border: 1px solid rgba(90, 115, 110, 0.25);
+  border: 1px solid rgba(217, 107, 82, 0.3);
+}
+
+.chip:nth-child(even) {
+  background: var(--teal-soft);
+  border-color: rgba(29, 78, 86, 0.28);
 }
 
 .card-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   margin-top: auto;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--border);
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-gold);
 }
 
 .link-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.42rem;
 }
 
 .status-select {
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.76rem;
-  padding: 0.38rem 0.5rem;
-  border-radius: 4px;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--ink);
@@ -432,8 +560,8 @@ main {
 /* Notebook View */
 .notebook-form {
   display: grid;
-  gap: 0.7rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
 .notebook-form-row {
@@ -452,9 +580,9 @@ main {
 .notebook-form input,
 .notebook-form select {
   width: 100%;
-  padding: 0.7rem 0.85rem;
+  padding: 0.72rem 0.9rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--surface-elevated);
   color: var(--ink);
   font-family: var(--font-lora), 'Lora', Georgia, serif;
@@ -462,34 +590,36 @@ main {
 }
 
 .notebook-form textarea {
-  min-height: 82px;
+  min-height: 86px;
   resize: vertical;
 }
 
 .note-card {
   background: var(--surface);
-  border-left: 4px solid var(--brass);
+  border-left: 5px solid var(--gold);
   border-top: 1px solid var(--border);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1rem 1.2rem;
-  margin-bottom: 0.9rem;
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 0.95rem;
   box-shadow: var(--shadow);
 }
 
 .note-card.rose {
-  border-left-color: var(--oxblood-soft);
+  border-left-color: var(--apricot);
 }
 
 .note-card.sage {
-  border-left-color: var(--sage);
+  border-left-color: var(--teal);
 }
 
 .note-text {
-  font-size: 1.02rem;
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.24rem;
   font-style: italic;
-  margin: 0 0 0.45rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
 }
 
 .note-meta {
@@ -503,12 +633,12 @@ main {
   color: var(--ink-muted);
 }
 
-/* Excerpt Modal */
+/* Excerpt Modal — Surrealist Spyhole / Specimen Sheet */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 10, 11, 0.72);
-  backdrop-filter: blur(3px);
+  background: radial-gradient(circle at center, rgba(29, 78, 86, 0.55), rgba(14, 10, 14, 0.84));
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -518,40 +648,61 @@ main {
 
 .modal {
   background: var(--surface-elevated);
-  border: 1.5px solid var(--brass);
-  border-radius: 8px;
+  border: 2px solid var(--gold);
+  border-radius: 26px 26px 12px 12px;
   max-width: 720px;
   width: 100%;
   max-height: 88vh;
   overflow-y: auto;
-  padding: 2rem 2.2rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  padding: 2.15rem 2.3rem;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
   position: relative;
 }
 
 .modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1.1rem;
-  background: transparent;
-  border: 1px solid var(--border);
+  top: 1.1rem;
+  right: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border-gold);
   color: var(--ink);
   border-radius: 50%;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  border-color: var(--apricot);
+  transform: rotate(90deg);
 }
 
 .excerpt-body {
-  font-size: 1.12rem;
-  line-height: 1.9;
+  font-size: 1.14rem;
+  line-height: 1.92;
   margin: 1.2rem 0 1.5rem;
-  padding: 1.2rem 1.4rem;
+  padding: 1.35rem 1.55rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 10px;
   user-select: text;
+}
+
+.excerpt-body::first-letter {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.45rem;
+  padding-top: 0.15rem;
+  color: var(--plum);
+  font-weight: 700;
+}
+
+body.candlelight .excerpt-body::first-letter {
+  color: var(--gold);
 }
 
 .hl-toolbar {
@@ -559,24 +710,29 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 0.85rem;
+  padding: 0.7rem 0.95rem;
   background: var(--surface);
-  border: 1px dashed var(--brass);
-  border-radius: 6px;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
   margin-bottom: 1rem;
   font-family: var(--font-inter), 'Inter', sans-serif;
   font-size: 0.78rem;
 }
 
 .swatch-btn {
-  padding: 0.35rem 0.7rem;
-  border-radius: 4px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
   cursor: pointer;
   font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.swatch-btn:hover {
+  transform: translateY(-1px);
 }
 
 .swatch-brass {
@@ -594,22 +750,22 @@ main {
 mark.hl-brass {
   background: var(--hl-brass);
   color: inherit;
-  padding: 0 2px;
-  border-radius: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
 }
 
 mark.hl-rose {
   background: var(--hl-rose);
   color: inherit;
-  padding: 0 2px;
-  border-radius: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
 }
 
 mark.hl-sage {
   background: var(--hl-sage);
   color: inherit;
-  padding: 0 2px;
-  border-radius: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
 }
 
 .toast {
@@ -617,13 +773,14 @@ mark.hl-sage {
   bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--oxblood);
-  color: #F4ECE1;
-  border: 1px solid var(--brass);
-  padding: 0.6rem 1.15rem;
-  border-radius: 99px;
+  background: linear-gradient(135deg, var(--teal-deep), var(--plum));
+  color: #FAF1E2;
+  border: 1.5px solid var(--gold);
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
   font-family: var(--font-inter), 'Inter', sans-serif;
   font-size: 0.82rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
   z-index: 200;
   opacity: 0;
   pointer-events: none;
