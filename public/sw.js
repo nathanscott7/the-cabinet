@@ -1,4 +1,4 @@
-const CACHE_NAME = 'the-cabinet-v2';
+const CACHE_NAME = 'the-cabinet-v3';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',

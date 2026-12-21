@@ -28,20 +28,43 @@ import { ReadingShelf } from './ReadingShelf';
 
 const STORAGE_KEY = 'the_cabinet_state_v1';
 const STORAGE_EVENT = 'the-cabinet-storage-change';
+const LEGACY_STARTER_IDS = new Set([
+  'carmilla',
+  'hill-house',
+  'lolly-willowes',
+  'bloody-chamber',
+  'castle-living',
+  'acim-meditations',
+  'the-prophet',
+]);
 
 let cachedRaw: string | null = null;
 let cachedState: CabinetState = DEFAULT_STATE;
+
+function migrateBooks(savedBooks: Book[]): Book[] {
+  const hasLegacyStarter = savedBooks.some((b) => LEGACY_STARTER_IDS.has(b.id));
+  if (!hasLegacyStarter) return savedBooks;
+
+  // Keep any user-added or AI-discovered books, and replace the legacy pre-2000 starter set with the 2000+ shelf
+  const customBooks = savedBooks.filter(
+    (b) => !LEGACY_STARTER_IDS.has(b.id) && b.id !== 'indelicacy'
+  );
+  return [...customBooks, ...DEFAULT_STATE.books];
+}
 
 function parseState(raw: string | null): CabinetState {
   if (!raw) return DEFAULT_STATE;
   try {
     const parsed = JSON.parse(raw) as Partial<CabinetState>;
+    const books = Array.isArray(parsed.books)
+      ? migrateBooks(parsed.books)
+      : DEFAULT_STATE.books;
     return {
       ...DEFAULT_STATE,
       ...parsed,
       statuses: parsed.statuses ?? DEFAULT_STATE.statuses,
       notes: Array.isArray(parsed.notes) ? parsed.notes : DEFAULT_STATE.notes,
-      books: Array.isArray(parsed.books) ? parsed.books : DEFAULT_STATE.books,
+      books,
     };
   } catch {
     return DEFAULT_STATE;

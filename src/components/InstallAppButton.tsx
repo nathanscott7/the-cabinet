@@ -42,12 +42,15 @@ export function InstallAppButton() {
     useState<BeforeInstallPromptEvent | null>(null);
   const [showGuide, setShowGuide] = useState(false);
 
-  // Register offline Service Worker & listen for Android/Chrome install prompt
+  // Register offline Service Worker & check for fresh deploys immediately
   useEffect(() => {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        // Ignore registration errors in unsupported contexts
-      });
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then((reg) => reg.update())
+        .catch(() => {
+          // Ignore registration errors in unsupported contexts
+        });
     }
 
     const handleBeforeInstall = (e: Event) => {
