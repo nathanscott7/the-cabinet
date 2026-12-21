@@ -3,8 +3,9 @@
 import {
   BOOK_STATUS_OPTIONS,
   LANES,
+  bookshopUrl,
   cmlSearchUrl,
-  openLibUrl,
+  goodreadsUrl,
 } from '@/data/books';
 import type { Book, BookStatus, Lane } from '@/types/cabinet';
 
@@ -157,11 +158,19 @@ export function ReadingShelf({
                     </a>
                     <a
                       className="btn"
-                      href={openLibUrl(query)}
+                      href={goodreadsUrl(query)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open Library
+                      Goodreads
+                    </a>
+                    <a
+                      className="btn"
+                      href={bookshopUrl(query)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Bookshop.org
                     </a>
                     {book.gutenberg && (
                       <a

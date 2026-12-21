@@ -124,6 +124,10 @@ export function cmlSearchUrl(query: string): string {
   return `https://cml.bibliocommons.com/v2/search?query=${encodeURIComponent(query)}&searchType=smart`;
 }
 
-export function openLibUrl(query: string): string {
-  return `https://openlibrary.org/search?q=${encodeURIComponent(query)}`;
+export function goodreadsUrl(query: string): string {
+  return `https://www.goodreads.com/search?q=${encodeURIComponent(query)}`;
+}
+
+export function bookshopUrl(query: string): string {
+  return `https://bookshop.org/search?keywords=${encodeURIComponent(query)}`;
 }
