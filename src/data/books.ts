@@ -86,14 +86,16 @@ export const BOOKS: Book[] = [
       'Style study: Crisp, rhythmic, almost childlike narration that turns ordinary garden paths and cups of sugar into quiet spells of protection and dread.',
   },
   {
-    id: 'acim-meditations',
-    title: 'Stillness & Creative Spirit Shelf',
-    author: 'Law of One & ACIM Touchstones',
+    id: 'the-prophet',
+    title: 'The Prophet',
+    author: 'Kahlil Gibran',
     lane: 'Stillness & Creative Spirit',
-    note: 'A calm space to log insights from your daily walks, unity reflections, and creative stillness.',
-    tags: ['Walk Companion', 'Reflection', 'Audio-First'],
+    note: 'Luminous, poetic meditations on love, work, sorrow, and stillness—short chapters ideal for daily walks, free online and in audio.',
+    tags: ['Public Domain', 'Free Online', 'Audio-Friendly', 'Short'],
     excerpt:
-      'When the mind grows quiet enough during a long walk, the shadow in a story stops feeling like something to fight—and becomes simply a doorway back to compassion, clarity, and wonder.',
+      'Style study: Gibran writes in rhythmic, candlelit parables where everyday life—walking, loving, creating, letting go—becomes a quiet doorway back to clarity, compassion, and wonder.',
+    gutenberg: 'https://www.gutenberg.org/ebooks/58585',
+    librivox: 'https://librivox.org/search?q=The+Prophet+Gibran&search_form=advanced',
   },
 ];
 

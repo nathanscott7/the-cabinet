@@ -154,7 +154,7 @@ export function ReadingShelf({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Print / Libby (CML)
+                      Libby / CML
                     </a>
                     <a
                       className="btn"
@@ -179,7 +179,7 @@ export function ReadingShelf({
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Free Text
+                        Read Free Online
                       </a>
                     )}
                     {book.librivox && (

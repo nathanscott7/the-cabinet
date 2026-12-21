@@ -30,6 +30,9 @@ export function DiscoverBooksModal({
   onAddBook,
 }: DiscoverBooksModalProps) {
   const [lane, setLane] = useState<'all' | Lane>('all');
+  const [format, setFormat] = useState<
+    'any-online' | 'free-public-domain' | 'audiobook' | 'ebook'
+  >('any-online');
   const [moodPrompt, setMoodPrompt] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,6 +61,7 @@ export function DiscoverBooksModal({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           lane,
+          format,
           moodPrompt: activeMood,
           existingTitles: [
             ...existingTitles,
@@ -130,8 +134,8 @@ export function DiscoverBooksModal({
             color: 'var(--ink-muted)',
           }}
         >
-          Ask the Cabinet’s curator for 3 new books tailored to your mood, reading
-          lanes, and clipped notebook lines.
+          Every recommendation is a real book widely available online &amp; on
+          mobile in ebook, audiobook, or print.
         </p>
 
         <form className="modal-form" onSubmit={handleSubmit}>
@@ -151,15 +155,36 @@ export function DiscoverBooksModal({
               </select>
             </label>
             <label className="field-label">
-              <span>Mood, craving, or prompt (optional)</span>
-              <input
-                type="text"
-                value={moodPrompt}
-                onChange={(e) => setMoodPrompt(e.target.value)}
-                placeholder="e.g., short Victorian ghosts with warmth"
-              />
+              <span>Online / Mobile Format</span>
+              <select
+                value={format}
+                onChange={(e) =>
+                  setFormat(
+                    e.target.value as
+                      | 'any-online'
+                      | 'free-public-domain'
+                      | 'audiobook'
+                      | 'ebook'
+                  )
+                }
+              >
+                <option value="any-online">Any Online / Mobile (Audio, Ebook, or Print)</option>
+                <option value="audiobook">Audiobook-Friendly (Libby / Audible / LibriVox)</option>
+                <option value="ebook">Mobile Ebook (Libby / Kindle / Apple Books)</option>
+                <option value="free-public-domain">Free Online &amp; Public Domain</option>
+              </select>
             </label>
           </div>
+
+          <label className="field-label">
+            <span>Mood, craving, or prompt (optional)</span>
+            <input
+              type="text"
+              value={moodPrompt}
+              onChange={(e) => setMoodPrompt(e.target.value)}
+              placeholder="e.g., short Victorian ghosts with warmth"
+            />
+          </label>
 
           <div className="mood-chips">
             {MOOD_SUGGESTIONS.map((mood) => (

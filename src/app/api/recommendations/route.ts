@@ -37,6 +37,9 @@ const RecommendationSchema = z.object({
 
 const RequestSchema = z.object({
   lane: z.string().optional(),
+  format: z
+    .enum(['any-online', 'free-public-domain', 'audiobook', 'ebook'])
+    .optional(),
   moodPrompt: z.string().max(400).optional(),
   existingTitles: z.array(z.string()).max(100).optional(),
   recentNotes: z.array(z.string()).max(6).optional(),
@@ -53,7 +56,13 @@ export async function POST(req: Request) {
       );
     }
 
-    const { lane, moodPrompt, existingTitles = [], recentNotes = [] } = parsed.data;
+    const {
+      lane,
+      format = 'any-online',
+      moodPrompt,
+      existingTitles = [],
+      recentNotes = [],
+    } = parsed.data;
     const model = process.env.AI_GATEWAY_MODEL || 'google/gemini-2.5-flash';
 
     const laneInstruction =
@@ -61,10 +70,20 @@ export async function POST(req: Request) {
         ? `Focus all 3 recommendations in the reading lane: "${lane}".`
         : `Spread the 3 recommendations across the four reading lanes (${LANES.join(', ')}).`;
 
+    const formatInstruction =
+      format === 'free-public-domain'
+        ? 'STRICT AVAILABILITY REQUIREMENT: Recommend ONLY classic public-domain books that are freely readable online (Project Gutenberg) and/or free in audio (LibriVox) on mobile.'
+        : format === 'audiobook'
+          ? 'STRICT AVAILABILITY REQUIREMENT: Recommend ONLY widely published books with well-known, readily available mobile audiobook editions (Libby/OverDrive, Audible, Apple Books, or LibriVox).'
+          : format === 'ebook'
+            ? 'STRICT AVAILABILITY REQUIREMENT: Recommend ONLY widely published books readily available as mobile ebooks (Libby/OverDrive, Kindle, Apple Books, Bookshop.org ebooks, or Project Gutenberg).'
+            : 'STRICT AVAILABILITY REQUIREMENT: Recommend ONLY widely published, in-print books that are readily available online and on mobile in ebook, audiobook (Libby/OverDrive/Audible/LibriVox), or mainstream print editions. Never recommend obscure, out-of-print, or hard-to-find titles.';
+
     const prompt = [
       'You are the eccentric, literary curator of "The Cabinet", a personal commonplace book and companion reader.',
       'The reader loves painterly Victorian/Belle Époque atmosphere, Poor Things whimsy, haunting gothic stories with a tender good heart underneath, folk dread, uncanny magic, period romance, and contemplative stillness.',
       laneInstruction,
+      formatInstruction,
       moodPrompt?.trim()
         ? `The reader specifically asked for: "${moodPrompt.trim()}"`
         : 'Pick 3 wonderfully atmospheric, distinct, real published books.',
@@ -74,7 +93,7 @@ export async function POST(req: Request) {
       recentNotes.length > 0
         ? `For taste context, here are a few lines the reader clipped to their commonplace notebook:\n- ${recentNotes.join('\n- ')}`
         : '',
-      'Every book MUST be a real, published book by its real author. Keep the curator notes intimate, vivid, and concise.',
+      'Every book MUST be a real, published book by its real author. Include format tags (such as "Ebook", "Audio-Friendly", "Public Domain", or "Print") among the 2-4 tags. Keep the curator notes intimate, vivid, and concise.',
     ]
       .filter(Boolean)
       .join('\n\n');
