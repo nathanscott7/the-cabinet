@@ -12,7 +12,7 @@ interface DiscoverBooksModalProps {
   onAddBook: (book: Omit<Book, 'id'>) => void;
 }
 
-type RecommendedBook = Omit<Book, 'id'>;
+type RecommendedBook = Omit<Book, 'id'> & { year?: number };
 
 const MOOD_SUGGESTIONS = [
   'Short gothic novellas with a tender heart',
@@ -33,6 +33,7 @@ export function DiscoverBooksModal({
   const [format, setFormat] = useState<
     'any-online' | 'free-public-domain' | 'audiobook' | 'ebook'
   >('any-online');
+  const [era, setEra] = useState<'2000-plus' | 'any'>('2000-plus');
   const [moodPrompt, setMoodPrompt] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,6 +63,7 @@ export function DiscoverBooksModal({
         body: JSON.stringify({
           lane,
           format,
+          era,
           moodPrompt: activeMood,
           existingTitles: [
             ...existingTitles,
@@ -95,7 +97,12 @@ export function DiscoverBooksModal({
   };
 
   const handleAdd = (rec: RecommendedBook) => {
-    onAddBook(rec);
+    const { year, ...bookFields } = rec;
+    const tags =
+      year && !bookFields.tags.includes(String(year))
+        ? [...bookFields.tags, String(year)]
+        : bookFields.tags;
+    onAddBook({ ...bookFields, tags });
     setAddedTitles((prev) => new Set(prev).add(rec.title));
   };
 
@@ -134,8 +141,8 @@ export function DiscoverBooksModal({
             color: 'var(--ink-muted)',
           }}
         >
-          Every recommendation is a real book widely available online &amp; on
-          mobile in ebook, audiobook, or print.
+          Defaults to books published <strong>2000 &amp; newer</strong>, widely
+          available online &amp; on mobile in ebook, audiobook, or print.
         </p>
 
         <form className="modal-form" onSubmit={handleSubmit}>
@@ -169,22 +176,35 @@ export function DiscoverBooksModal({
                 }
               >
                 <option value="any-online">Any Online / Mobile (Audio, Ebook, or Print)</option>
-                <option value="audiobook">Audiobook-Friendly (Libby / Audible / LibriVox)</option>
+                <option value="audiobook">Audiobook-Friendly (Libby / Audible)</option>
                 <option value="ebook">Mobile Ebook (Libby / Kindle / Apple Books)</option>
-                <option value="free-public-domain">Free Online &amp; Public Domain</option>
+                <option value="free-public-domain">Free Online &amp; Public Domain (Classics)</option>
               </select>
             </label>
           </div>
 
-          <label className="field-label">
-            <span>Mood, craving, or prompt (optional)</span>
-            <input
-              type="text"
-              value={moodPrompt}
-              onChange={(e) => setMoodPrompt(e.target.value)}
-              placeholder="e.g., short Victorian ghosts with warmth"
-            />
-          </label>
+          <div className="modal-form-grid">
+            <label className="field-label">
+              <span>Publication Era</span>
+              <select
+                value={format === 'free-public-domain' ? 'any' : era}
+                disabled={format === 'free-public-domain'}
+                onChange={(e) => setEra(e.target.value as '2000-plus' | 'any')}
+              >
+                <option value="2000-plus">Modern &amp; Recent (2000 &amp; Up)</option>
+                <option value="any">Any Era (Include Older Classics)</option>
+              </select>
+            </label>
+            <label className="field-label">
+              <span>Mood, craving, or prompt (optional)</span>
+              <input
+                type="text"
+                value={moodPrompt}
+                onChange={(e) => setMoodPrompt(e.target.value)}
+                placeholder="e.g., short modern gothic with a warm heart"
+              />
+            </label>
+          </div>
 
           <div className="mood-chips">
             {MOOD_SUGGESTIONS.map((mood) => (
@@ -227,7 +247,7 @@ export function DiscoverBooksModal({
 
         {loading && (
           <div className="discover-loading">
-            Searching dusty parlors, pressed botanicals, and candlelit shelves…
+            Searching modern bookshelves, audio catalogs, and candlelit releases…
           </div>
         )}
 
@@ -251,6 +271,7 @@ export function DiscoverBooksModal({
                   </h3>
                   <div className="book-author" style={{ marginBottom: '0.45rem' }}>
                     {rec.author}
+                    {rec.year ? ` · ${rec.year}` : ''}
                   </div>
                   <p className="book-note" style={{ marginBottom: '0.55rem' }}>
                     {rec.note}

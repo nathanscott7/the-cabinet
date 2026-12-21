@@ -24,78 +24,74 @@ export const BOOK_STATUS_OPTIONS: { value: BookStatus; label: string }[] = [
 
 export const BOOKS: Book[] = [
   {
-    id: 'carmilla',
-    title: 'Carmilla',
-    author: 'J. Sheridan Le Fanu',
-    lane: 'Period Romance & Shadow',
-    note: 'Foundational Victorian vampire novella—lush, eerie, dreamlike, and public domain with free text and audio.',
-    tags: ['Public Domain', 'Short', 'Audio-Friendly', 'Gothic'],
-    excerpt:
-      'I remember the castle well: it stood solitary, surrounded by a forest of noble trees, and the moonlight fell softly across the courtyard where the old stone fountain murmured to itself in the dark. We are taught to fear what walks at dusk, yet there is a strange tenderness in the shadows when a heart is lonely enough to invite them in.',
-    gutenberg: 'https://www.gutenberg.org/ebooks/10007',
-    librivox: 'https://librivox.org/search?q=Carmilla&search_form=advanced',
-  },
-  {
     id: 'indelicacy',
     title: 'Indelicacy',
     author: 'Amina Cain',
     lane: 'Painterly & Eccentric Gothic',
     note: 'Spare, luminous, painterly interiority—reads gently in short sittings and feels like walking through a quiet museum.',
-    tags: ['Short', 'Dreamy Prose', 'Art-Infused'],
+    tags: ['2020', 'Short', 'Ebook & Audio', 'Dreamy Prose'],
     excerpt:
       'A companion tasting note: This novel moves in quiet, sunlit rooms and velvet silences, following a woman who longs to write while moving between domestic duty and artistic wonder. (Highlight this line if you want to remember the pacing—or tap "Ask Gemini" below for a custom style study.)',
   },
   {
-    id: 'hill-house',
-    title: 'The Haunting of Hill House',
-    author: 'Shirley Jackson',
-    lane: 'Folk Dread & Uncanny Magic',
-    note: 'Uncanny domestic gothic with a lonely, strangely tender core underneath the dread.',
-    tags: ['Audio-Friendly', 'Classic Dread', 'Good Heart'],
-    excerpt:
-      'Style study: Hill House is famous for making architecture feel alive and watching—yet the true ache of the story lives inside Eleanor, a young woman longing desperately for a home, innocence, and gentle belonging.',
-  },
-  {
-    id: 'lolly-willowes',
-    title: 'Lolly Willowes',
-    author: 'Sylvia Townsend Warner',
-    lane: 'Folk Dread & Uncanny Magic',
-    note: 'Period-set, softly magical, gently rebellious, and full of warmth and wit.',
-    tags: ['Short', 'Period Magic', 'Warm Core'],
-    excerpt:
-      'Style study: A spinster aunt slips quietly away from her overbearing London family to live in the woods of Great Mop—trading polite parlors for mist, quiet magic, and a fierce tenderness for her own soul.',
-  },
-  {
-    id: 'bloody-chamber',
-    title: 'The Bloody Chamber',
-    author: 'Angela Carter',
+    id: 'piranesi',
+    title: 'Piranesi',
+    author: 'Susanna Clarke',
     lane: 'Painterly & Eccentric Gothic',
-    note: 'Opulent fairytale horror in short stories—rich sensory detail perfect for sampling one tale at a time.',
-    tags: ['Short Stories', 'Lush Imagery', 'Period'],
+    note: 'An infinite house of marble statues, tidal staircases, and journals kept by a wonderfully innocent, curious heart.',
+    tags: ['2020', 'Short', 'Audio-Friendly', 'Wonder'],
     excerpt:
-      'Style study: Think velvet curtains, silver candlesticks, and dark castles turned inside out—lush Victorian excess meeting sharp, surreal fairytale magic.',
+      'Style study: Told through tender, meticulous journal entries, Piranesi turns a surreal classical labyrinth into a place of quiet reverence, mystery, and fierce gentleness.',
   },
   {
-    id: 'castle-living',
-    title: 'We Have Always Lived in the Castle',
-    author: 'Shirley Jackson',
+    id: 'mexican-gothic',
+    title: 'Mexican Gothic',
+    author: 'Silvia Moreno-Garcia',
+    lane: 'Period Romance & Shadow',
+    note: 'Glamorous 1950s Mexico City debutante meets a decaying misty estate—lush gothic dread with wit and courage.',
+    tags: ['2020', 'Ebook & Audio', 'Period Gothic', 'Lush'],
+    excerpt:
+      'Style study: Velvet gowns, damp mountain fog, and a crumbling hilltop mansion—an atmospheric modern gothic anchored by a sharp, warm-hearted heroine who refuses to dim her light.',
+  },
+  {
+    id: 'night-circus',
+    title: 'The Night Circus',
+    author: 'Erin Morgenstern',
+    lane: 'Period Romance & Shadow',
+    note: 'A black-and-white Victorian-era circus that opens only at dusk—candlelit magic, sensory beauty, and tender longing.',
+    tags: ['2011', 'Audio-Friendly', 'Period Magic', 'Romance'],
+    excerpt:
+      'Style study: Caramel, woodsmoke, ticking clocks, and striped tents filled with impossible gardens—each chapter reads like a miniature diorama of enchantment and devotion.',
+  },
+  {
+    id: 'bear-and-nightingale',
+    title: 'The Bear and the Nightingale',
+    author: 'Katherine Arden',
     lane: 'Folk Dread & Uncanny Magic',
-    note: 'Intimate, eerie, oddly sweet sisterly devotion set inside an isolated estate.',
-    tags: ['Short', 'Audio-Friendly', 'Uncanny'],
+    note: 'Wintry folklore, hearth spirits, and a wild-hearted young woman defending the quiet magic at the edge of the forest.',
+    tags: ['2017', 'Ebook & Audio', 'Folk Magic', 'Atmospheric'],
     excerpt:
-      'Style study: Crisp, rhythmic, almost childlike narration that turns ordinary garden paths and cups of sugar into quiet spells of protection and dread.',
+      'Style study: Snowbound wooden houses, flickering icons, and forest spirits watching from the frost—rich folkloric dread balanced by deep loyalty and wonder.',
   },
   {
-    id: 'the-prophet',
-    title: 'The Prophet',
-    author: 'Kahlil Gibran',
-    lane: 'Stillness & Creative Spirit',
-    note: 'Luminous, poetic meditations on love, work, sorrow, and stillness—short chapters ideal for daily walks, free online and in audio.',
-    tags: ['Public Domain', 'Free Online', 'Audio-Friendly', 'Short'],
+    id: 'nettle-and-bone',
+    title: 'Nettle & Bone',
+    author: 'T. Kingfisher',
+    lane: 'Folk Dread & Uncanny Magic',
+    note: 'A dark, eccentric fairytale quest with bone-dogs, dust-wives, and an unexpectedly warm, gentle-hearted heroine.',
+    tags: ['2022', 'Short', 'Ebook & Audio', 'Good Heart'],
     excerpt:
-      'Style study: Gibran writes in rhythmic, candlelit parables where everyday life—walking, loving, creating, letting go—becomes a quiet doorway back to clarity, compassion, and wonder.',
-    gutenberg: 'https://www.gutenberg.org/ebooks/58585',
-    librivox: 'https://librivox.org/search?q=The+Prophet+Gibran&search_form=advanced',
+      'Style study: Oddball gothic fairytale magic that feels cozy even in the catacombs—wry, inventive, and rooted in quiet kindness.',
+  },
+  {
+    id: 'braiding-sweetgrass',
+    title: 'Braiding Sweetgrass',
+    author: 'Robin Wall Kimmerer',
+    lane: 'Stillness & Creative Spirit',
+    note: 'Botanical science braided with poetic gratitude—luminous, unhurried essays read by the author, ideal for daily walks.',
+    tags: ['2013', 'Walk Companion', 'Audio-First', 'Botanical'],
+    excerpt:
+      'Style study: Gentle, observant reflections on reciprocity, wild strawberries, and paying close attention to the living world—each essay leaves the mind quieter and more awake.',
   },
 ];
 
