@@ -715,6 +715,7 @@ main {
 
 .modal {
   background: var(--surface-elevated);
+  color: var(--ink);
   border: 1.5px solid var(--brass);
   border-radius: 22px 22px 12px 12px;
   max-width: 720px;

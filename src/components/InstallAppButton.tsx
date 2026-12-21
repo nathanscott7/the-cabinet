@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -67,6 +68,15 @@ export function InstallAppButton() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!showGuide) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowGuide(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showGuide]);
+
   if (isStandalone) return null;
 
   const handleInstallClick = async () => {
@@ -91,62 +101,71 @@ export function InstallAppButton() {
         Install App
       </button>
 
-      {showGuide && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="installGuideTitle"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowGuide(false);
-          }}
-        >
-          <div className="modal" style={{ maxWidth: '480px' }}>
-            <button
-              type="button"
-              className="modal-close"
-              aria-label="Close install instructions"
-              onClick={() => setShowGuide(false)}
-            >
-              &times;
-            </button>
-            <div className="lane-tag">iPhone, iPad &amp; Android</div>
-            <h2
-              className="book-title"
-              id="installGuideTitle"
-              style={{ fontSize: '1.8rem', margin: '0.25rem 0 0.75rem' }}
-            >
-              Install The Cabinet
-            </h2>
-            <p style={{ margin: '0 0 0.9rem', fontSize: '0.94rem' }}>
-              Add <strong>The Cabinet</strong> to your home screen for a
-              fullscreen, offline-ready app experience:
-            </p>
-            <div className="install-steps">
-              <div className="install-step">
-                <strong>iPhone / iPad (Safari):</strong> Tap the{' '}
-                <strong>Share</strong> button, scroll down, and tap{' '}
-                <strong>Add to Home Screen</strong>.
-              </div>
-              <div className="install-step">
-                <strong>Android (Chrome):</strong> Tap the{' '}
-                <strong>⋮ menu</strong> in the top-right corner and tap{' '}
-                <strong>Install app</strong> or{' '}
-                <strong>Add to Home screen</strong>.
-              </div>
-            </div>
-            <div style={{ marginTop: '1.1rem', display: 'flex', justifyContent: 'flex-end' }}>
+      {showGuide &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="installGuideTitle"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowGuide(false);
+            }}
+          >
+            <div className="modal" style={{ maxWidth: '480px' }}>
               <button
                 type="button"
-                className="btn btn-brass"
+                className="modal-close"
+                aria-label="Close install instructions"
                 onClick={() => setShowGuide(false)}
               >
-                Got it
+                &times;
               </button>
+              <div className="lane-tag">iPhone, iPad &amp; Android</div>
+              <h2
+                className="book-title"
+                id="installGuideTitle"
+                style={{ fontSize: '1.8rem', margin: '0.25rem 0 0.75rem' }}
+              >
+                Install The Cabinet
+              </h2>
+              <p style={{ margin: '0 0 0.9rem', fontSize: '0.94rem' }}>
+                Add <strong>The Cabinet</strong> to your home screen for a
+                fullscreen, offline-ready app experience:
+              </p>
+              <div className="install-steps">
+                <div className="install-step">
+                  <strong>iPhone / iPad (Safari):</strong> Tap the{' '}
+                  <strong>Share</strong> button, scroll down, and tap{' '}
+                  <strong>Add to Home Screen</strong>.
+                </div>
+                <div className="install-step">
+                  <strong>Android (Chrome):</strong> Tap the{' '}
+                  <strong>⋮ menu</strong> in the top-right corner and tap{' '}
+                  <strong>Install app</strong> or{' '}
+                  <strong>Add to Home screen</strong>.
+                </div>
+              </div>
+              <div
+                style={{
+                  marginTop: '1.1rem',
+                  display: 'flex',
+                  justifyContent: 'flex-end',
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-brass"
+                  onClick={() => setShowGuide(false)}
+                >
+                  Got it
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
